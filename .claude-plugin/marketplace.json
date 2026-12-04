@@ -1,0 +1,21 @@
+{
+  "name": "tenured",
+  "owner": {
+    "name": "Tenured",
+    "url": "https://asktenured.com"
+  },
+  "metadata": {
+    "description": "Official Tenured plugin marketplace for Claude Code.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "tenured",
+      "source": "./",
+      "description": "Connect the Tenured MCP server and skill so Claude checks current practitioner consensus before starting a task.",
+      "version": "1.1.0",
+      "category": "productivity",
+      "homepage": "https://asktenured.com"
+    }
+  ]
+}

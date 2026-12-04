@@ -1,0 +1,26 @@
+{
+  "name": "tenured",
+  "version": "1.1.0",
+  "description": "Dated, quote-verified lessons from working specialists that teach AI agents what works now before they start a task. Bundles the Tenured MCP server and auto-trigger skill.",
+  "author": {
+    "name": "Tenured",
+    "url": "https://asktenured.com"
+  },
+  "homepage": "https://asktenured.com",
+  "repository": "https://github.com/adamsebti/tenured-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "skills",
+    "playbooks",
+    "best-practices",
+    "marketing",
+    "sales",
+    "product",
+    "engineering",
+    "design",
+    "video"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

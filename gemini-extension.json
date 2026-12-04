@@ -1,0 +1,11 @@
+{
+  "name": "tenured",
+  "version": "1.1.0",
+  "description": "Dated, quote-verified lessons from working specialists that teach AI agents what works now before starting a task.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "tenured": {
+      "httpUrl": "https://asktenured.com/mcp"
+    }
+  }
+}

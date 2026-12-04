@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.adamsebti/tenured",
+  "title": "Tenured",
+  "description": "Dated, quote-verified lessons from working specialists that teach AI agents what works now before they start a task.",
+  "repository": {
+    "url": "https://github.com/adamsebti/tenured-plugin",
+    "source": "github"
+  },
+  "websiteUrl": "https://asktenured.com",
+  "version": "1.2.0",
+  "icons": [
+    {
+      "src": "https://asktenured.com/icon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://asktenured.com/mcp"
+    }
+  ]
+}
