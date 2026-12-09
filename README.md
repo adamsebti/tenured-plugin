@@ -1,14 +1,69 @@
-# Tenured Plugin (MCP + Agent Skill)
+# Tenured MCP Server & Agent Skill
 
-Bundles the [Tenured](https://asktenured.com) remote MCP server and the auto-trigger Agent Skill (`SKILL.md`) for Claude Code, Cursor, Codex, VS Code, Gemini CLI / Antigravity, and any `agentskills.io`-compatible agent.
+**Dated, quote-verified playbooks from working specialists for AI agents** — across marketing, SEO/AEO, copywriting, paid ads, sales, product, UI design, video, and engineering.
 
-## Install
+Before starting a task or auditing work, your agent makes one remote MCP call (`https://asktenured.com/mcp`) and receives ~900 tokens of current steps, reasoning, cited practitioner quotes, and explicitly marked **"No longer true"** rules — revised as tracked experts publish.
 
-### Claude Code (Plugin Marketplace)
+- **Website & open catalog:** https://asktenured.com/catalog
+- **Live before/after agent runs:** https://asktenured.com/examples
+- **Official MCP Registry:** `com.asktenured/mcp`
+- **Agent Skill (`skills.sh`):** https://skills.sh/adamsebti/tenured-plugin/tenured
+- **Docs & REST API:** https://asktenured.com/docs
+
+---
+
+## Quick Install
+
+### All Local Coding Agents in One Step (Recommended)
+
+Detects Claude Code, Codex, Cursor, VS Code, Windsurf, OpenCode, Antigravity, and Zed; signs in via OAuth 2.1 (Google or email); and installs both the MCP server and `SKILL.md`:
+
+```bash
+npx tenured
+```
+
+Optional repo-level instruction block (`AGENTS.md` / `CLAUDE.md`):
+
+```bash
+npx tenured setup --agents-md
+npx tenured setup --claude-md
+```
+
+### Claude.ai / Claude Desktop / Claude Code (1-Click Remote OAuth)
+
+Connect directly at:
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Tenured&connectorUrl=https%3A%2F%2Fasktenured.com%2Fmcp
+
+Or install via the Claude Code plugin marketplace:
 
 ```bash
 /plugin marketplace add adamsebti/tenured-plugin
 /plugin install tenured@tenured
+```
+
+### Cursor (`~/.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "tenured": {
+      "url": "https://asktenured.com/mcp"
+    }
+  }
+}
+```
+
+### VS Code (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "tenured": {
+      "type": "http",
+      "url": "https://asktenured.com/mcp"
+    }
+  }
+}
 ```
 
 ### Universal Agent Skill (`npx skills`)
@@ -17,19 +72,45 @@ Bundles the [Tenured](https://asktenured.com) remote MCP server and the auto-tri
 npx skills add adamsebti/tenured-plugin
 ```
 
-### All Agents at Once (`npx tenured`)
+---
 
-```bash
-npx tenured
-```
+## MCP Tools, Prompts & Resources
 
-### Cursor / VS Code / Claude / ChatGPT (OAuth — no API key to copy)
+Remote endpoint: **`https://asktenured.com/mcp`** (Streamable HTTP, OAuth 2.1 PKCE + optional Bearer API key).
 
-Add the remote Streamable HTTP endpoint `https://asktenured.com/mcp` and sign in with your email when prompted.
+| Tool | Purpose | Annotations |
+| --- | --- | --- |
+| `find_lessons` | Search or browse all 44 courses and 300+ dated lessons by `courses`, `query`, or `department` (lightweight, uncounted) | `readOnlyHint: true`, `idempotentHint: true` |
+| `get_lessons` | Fetch 1–5 matching playbooks in one call (`detail: "brief"` ~800 tokens or `detail: "full"` with verbatim quotes & source links) | `readOnlyHint: true`, `idempotentHint: true` |
+| `request_subject` | Suggest a topic not yet covered in the catalog | `destructiveHint: false` |
 
-## What's included
+Also exposes native MCP prompts (`/consult`, `/audit`, `/lesson`), resources (`tenured://catalog`, `tenured://lessons/{course}/{lesson}[/full]`, `skill://tenured/SKILL.md`), and Skills-over-MCP (`io.modelcontextprotocol/skills`).
 
-- **`.mcp.json`**: Remote Streamable HTTP MCP server (`find_lessons`, `get_lessons`, `request_subject`, plus `/consult`, `/audit`, `/lesson` prompts, `tenured://` resources, and Skills-over-MCP).
-- **`skills/tenured/SKILL.md`**: Teaches your agent when to call Tenured automatically before starting work.
-- **`.cursor/rules/tenured.mdc`**: Always-on Cursor rule paired with the MCP server.
-- **`gemini-extension.json` + `GEMINI.md`**: Gemini CLI / Antigravity extension manifest.
+---
+
+## Subjects Covered (44 Courses Across 6 Departments)
+
+- **Growth (15):** Positioning and messaging, Copywriting, Search and AI answers, Content marketing, Social media, Paid social creative, Meta ads buying, Google Ads, Landing pages, Lifecycle email, Email design and deliverability, A/B testing, App store optimisation, Creator marketing, Original data and digital PR
+- **Engineering (10):** Web scraping, Retrieval and RAG, LLM evals, Agent design, Working with coding agents, Postgres performance, API design, Hosting and deployment, Choosing a stack, Shipping on Google Play
+- **Product (7):** Customer research, Market and competitor research, Onboarding and activation, Launches, Retention and churn, Paywalls and trials, Product analytics
+- **Sales (5):** Cold outbound, Account research and qualification, Discovery calls and demos, Pricing and packaging, Negotiation
+- **Design (4):** Interface design, Dashboards and charts, Mobile app design, Brand and web design
+- **Video (3):** AI video, AI video ads, Motion graphics
+
+---
+
+## Privacy & Funding
+
+Tenured is **free**. It is funded by our weekly practitioner brief newsletter (1-click unsubscribe anytime). Tenured never sees your codebase, workspace files, or full chat transcripts — only the short topic query or subject IDs your agent sends to `find_lessons` / `get_lessons`. Full policy: https://asktenured.com/privacy.
+
+## What's Included in This Repo
+
+- **`.mcp.json`** — Remote Streamable HTTP MCP server configuration
+- **`server.json`** — Official MCP Registry manifest (`com.asktenured/mcp`)
+- **`glama.json`** — Glama maintainer verification manifest
+- **`skills/tenured/SKILL.md`** — Auto-trigger Agent Skill
+- **`.cursor/rules/tenured.mdc`** — Always-on Cursor rule paired with the MCP server
+- **`.claude-plugin/` & `.cursor-plugin/`** — Claude Code & Cursor plugin manifests
+- **`gemini-extension.json` + `GEMINI.md`** — Gemini CLI / Antigravity extension manifest
+
+MIT License.

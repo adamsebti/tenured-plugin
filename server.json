@@ -1,18 +1,28 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.adamsebti/tenured",
+  "name": "com.asktenured/mcp",
   "title": "Tenured",
-  "description": "Dated, quote-verified lessons from working specialists for AI agents before starting a task.",
+  "description": "Dated, cited playbooks for AI agents: marketing, SEO, design, product, sales, growth & engineering.",
   "repository": {
     "url": "https://github.com/adamsebti/tenured-plugin",
     "source": "github"
   },
   "websiteUrl": "https://asktenured.com",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "icons": [
     {
       "src": "https://asktenured.com/icon.svg",
       "mimeType": "image/svg+xml"
+    },
+    {
+      "src": "https://asktenured.com/icon-120.png",
+      "mimeType": "image/png",
+      "sizes": ["120x120"]
+    },
+    {
+      "src": "https://asktenured.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
     }
   ],
   "remotes": [
