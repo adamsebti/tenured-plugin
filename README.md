@@ -1,11 +1,16 @@
 # Tenured MCP Server & Agent Skill
 
+[![Tenured MCP connector](https://glama.ai/mcp/connectors/com.asktenured/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.asktenured/mcp)
+
 **Dated, quote-verified playbooks from working specialists for AI agents** — across marketing, SEO/AEO, copywriting, paid ads, sales, product, UI design, video, and engineering.
 
 Before starting a task or auditing work, your agent makes one remote MCP call (`https://asktenured.com/mcp`) and receives ~900 tokens of current steps, reasoning, cited practitioner quotes, and explicitly marked **"No longer true"** rules — revised as tracked experts publish.
 
 - **Website & open catalog:** https://asktenured.com/catalog
+- **6 worked Claude Code cases:** https://asktenured.com/cases
+- **Tenured vs. static skill packs:** https://asktenured.com/vs/static-skills
 - **Live before/after agent runs:** https://asktenured.com/examples
+- **Glama connector:** https://glama.ai/mcp/connectors/com.asktenured/mcp
 - **Official MCP Registry:** `com.asktenured/mcp`
 - **Agent Skill (`skills.sh`):** https://skills.sh/adamsebti/tenured-plugin/tenured
 - **Docs & REST API:** https://asktenured.com/docs
