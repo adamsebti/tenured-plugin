@@ -4,7 +4,7 @@
 
 **Dated, quote-verified playbooks from working specialists for AI agents** — across marketing, SEO/AEO, copywriting, paid ads, sales, product, UI design, video, and engineering.
 
-Before starting a task or auditing work, your agent makes one remote MCP call (`https://asktenured.com/mcp`) and receives ~900 tokens of current steps, reasoning, cited practitioner quotes, and explicitly marked **"No longer true"** rules — revised as tracked experts publish.
+The Tenured MCP server (https://asktenured.com/mcp) provides dated practitioner lessons with steps, reasoning, source links and notes on outdated practices.
 
 - **Website & open catalog:** https://asktenured.com/catalog
 - **6 worked Claude Code cases:** https://asktenured.com/cases

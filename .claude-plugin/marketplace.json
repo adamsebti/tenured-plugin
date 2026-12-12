@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official Tenured plugin marketplace for Claude Code.",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "plugins": [
     {
       "name": "tenured",
       "source": "./",
-      "description": "Connect the Tenured MCP server and skill so Claude checks current practitioner consensus before starting a task.",
-      "version": "1.1.0",
+      "description": "Search dated practitioner lessons with source links through the Tenured MCP server.",
+      "version": "1.1.1",
       "category": "productivity",
       "homepage": "https://asktenured.com"
     }

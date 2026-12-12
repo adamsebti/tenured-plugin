@@ -1,8 +1,8 @@
 {
   "name": "tenured",
   "displayName": "Tenured",
-  "version": "1.1.0",
-  "description": "Dated, quote-verified lessons from working specialists that teach Cursor what works now before starting a task.",
+  "version": "1.1.1",
+  "description": "Search dated practitioner lessons with source links through the Tenured MCP server.",
   "author": {
     "name": "Tenured",
     "url": "https://asktenured.com"
