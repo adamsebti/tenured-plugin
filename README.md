@@ -113,8 +113,8 @@ Tenured is **free**. It is funded by our weekly practitioner brief newsletter (1
 - **`.mcp.json`** — Remote Streamable HTTP MCP server configuration
 - **`server.json`** — Official MCP Registry manifest (`com.asktenured/mcp`)
 - **`glama.json`** — Glama maintainer verification manifest
-- **`skills/tenured/SKILL.md`** — Auto-trigger Agent Skill
-- **`.cursor/rules/tenured.mdc`** — Always-on Cursor rule paired with the MCP server
+- **`skills/tenured/SKILL.md`** — Agent Skill for practitioner research
+- **`.cursor/rules/tenured.mdc`** — Optional Cursor rule paired with the MCP server
 - **`.claude-plugin/` & `.cursor-plugin/`** — Claude Code & Cursor plugin manifests
 - **`gemini-extension.json` + `GEMINI.md`** — Gemini CLI / Antigravity extension manifest
 
