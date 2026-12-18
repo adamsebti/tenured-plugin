@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.asktenured/mcp",
   "title": "Tenured",
-  "description": "Dated, cited playbooks for AI agents: marketing, SEO, design, product, sales, growth & engineering.",
+  "description": "Free MCP server and API giving AI agents dated, quote-verified lessons from working specialists.",
   "repository": {
     "url": "https://github.com/adamsebti/tenured-plugin",
     "source": "github"
   },
   "websiteUrl": "https://asktenured.com",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "icons": [
     {
       "src": "https://asktenured.com/icon.svg",

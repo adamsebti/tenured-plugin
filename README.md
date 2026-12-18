@@ -2,7 +2,7 @@
 
 [![Tenured MCP connector](https://glama.ai/mcp/connectors/com.asktenured/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.asktenured/mcp)
 
-**Dated, quote-verified playbooks from working specialists for AI agents** — across marketing, SEO/AEO, copywriting, paid ads, sales, product, UI design, video, and engineering.
+**Tenured is a free MCP server and API that gives AI agents dated, quote-verified lessons from working specialists before they start a task** — across marketing, SEO/AEO, copywriting, paid ads, sales, product, UI design, video, and engineering.
 
 The Tenured MCP server (https://asktenured.com/mcp) provides dated practitioner lessons with steps, reasoning, source links and notes on outdated practices.
 
@@ -13,7 +13,7 @@ The Tenured MCP server (https://asktenured.com/mcp) provides dated practitioner 
 - **Glama connector:** https://glama.ai/mcp/connectors/com.asktenured/mcp
 - **Official MCP Registry:** `com.asktenured/mcp`
 - **Agent Skill (`skills.sh`):** https://skills.sh/adamsebti/tenured-plugin/tenured
-- **Docs & REST API:** https://asktenured.com/docs
+- **Docs & API:** https://asktenured.com/docs
 
 ---
 
