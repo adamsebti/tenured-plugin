@@ -1,7 +1,7 @@
 {
   "name": "tenured",
   "version": "1.1.1",
-  "description": "Check SEO, AI search, marketing, and product decisions against dated, quote-verified practitioner playbooks via Tenured MCP.",
+  "description": "Dated, quote-verified playbooks from working specialists across marketing, SEO, design, product, engineering, sales, and more via Tenured MCP.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "tenured": {

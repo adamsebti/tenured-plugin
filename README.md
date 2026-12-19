@@ -1,6 +1,6 @@
 # Tenured · MCP server and agent skill for Claude Code, Codex and Cursor
 
-Tenured is an MCP server and agent skill that gives AI coding agents dated, quote-verified playbooks from working practitioners across SEO and AI search (AEO/GEO), marketing, copywriting, sales, product, design, video, and engineering. Every lesson links to the primary study, talk, or essay behind the advice and flags tactics that no longer work.
+Tenured is an MCP server and agent skill that gives AI coding agents dated, quote-verified playbooks from working practitioners across marketing, SEO and AI search, design, product, engineering, sales, and more. Every lesson links to the primary study, talk, or essay behind the advice and flags tactics that no longer work.
 
 [Browse free lessons](https://asktenured.com/catalog) · [Recorded runs](https://asktenured.com/examples) · [Setup docs](https://asktenured.com/docs#mcp) · [Agent skill](skills/tenured/SKILL.md) · [vs. Static skills](https://asktenured.com/vs/static-skills)
 
@@ -46,9 +46,24 @@ and note which AI engine the study actually measured versus what's still unprove
 
 Check the reply against the [public lesson](https://asktenured.com/catalog/seo/get-brand-recommended). If it cites Lily Ray's study, it should separate Google AI Overviews from ChatGPT.
 
-## SEO and marketing workflows
+## Catalog coverage
 
-Each workflow includes a copyable prompt, a real example, and a concrete check for the output.
+Ordered by what agents fetch most, Tenured covers marketing, design, product, engineering, sales, video, and more. Public courses are readable without signing in; Pro unlocks additional courses and deeper findings.
+
+| Department | Most-used topics | Example public lesson |
+| --- | --- | --- |
+| **Growth & Marketing** | Landing pages, SEO & AI search (AEO/GEO), positioning, copywriting, content marketing, social media, lifecycle email, paid ads, and more | [Make a page easier to cite in AI search](https://asktenured.com/catalog/seo/build-citable-page) |
+| **Design** | Interface design, brand & web design, dashboards, UX writing, design systems, and more | [Help users recover from empty results](https://asktenured.com/catalog/ux-writing/no-results-recovery) |
+| **Product** | Launches, onboarding, market & customer research, retention & churn, paywalls, and more | [Interview a churned customer](https://asktenured.com/catalog/customer-research/churn-interview-guide) |
+| **Engineering** | Agent design, coding agents, LLM evals, RAG & retrieval, Postgres, MCP servers, stack choices, and more | [Measure retrieval quality before tuning RAG](https://asktenured.com/catalog/rag/measure-retrieval-first) |
+| **Sales** | Cold outbound, pricing & packaging, account research, discovery calls, and more | [Write a first cold email](https://asktenured.com/catalog/cold-outbound/first-touch-email) |
+| **Video & more** | Motion graphics, AI video ads, AI video, agencies & consulting, community, and more | [Plan a short explainer](https://asktenured.com/catalog/motion-graphics/plan-short-explainer) |
+
+[Full catalog](https://asktenured.com/catalog) · [What's outdated?](https://asktenured.com/outdated) · [Six worked Claude Code cases](https://asktenured.com/cases) · [Free web tools](https://asktenured.com/tools)
+
+## Example workflows
+
+Three starter guides from the most requested growth and search workflows. Each includes a copyable prompt, a real example, and a check for the output.
 
 | Workflow | Bring | What you get |
 | --- | --- | --- |
@@ -56,9 +71,9 @@ Each workflow includes a copyable prompt, a real example, and a concrete check f
 | [Audit AI citations and recommendations](workflows/ai-search-visibility.md) | Saved answers from ChatGPT, Google AI Mode, or another engine | A table separating mentions, domain citations, and actual product recommendations |
 | [Review landing page copy](workflows/landing-page-copy.md) | A headline, CTA, and product screen or notes | A rewrite tied to real product proof, with unsupported claims flagged |
 
-## Using Tenured alongside Marketing Skills or Claude SEO
+## Pairing Tenured with static skill packs
 
-Static skill packs like [Marketing Skills](https://github.com/coreyhaines31/marketingskills) and [Claude SEO](https://github.com/AgriciDaniel/claude-seo) work well for offline templates, technical audit checklists, and repo-specific SOPs. Tenured keeps your agent's judgment current as search engines, ad platforms, and buyer behavior shift.
+Static `SKILL.md` repos (such as [Marketing Skills](https://github.com/coreyhaines31/marketingskills) or [Claude SEO](https://github.com/AgriciDaniel/claude-seo)) work well for offline templates, technical audit checklists, and team SOPs. Tenured keeps your agent's judgment current as platforms, search engines, and practitioner consensus shift.
 
 | | Static `SKILL.md` packs | Tenured MCP |
 | --- | --- | --- |
@@ -67,23 +82,7 @@ Static skill packs like [Marketing Skills](https://github.com/coreyhaines31/mark
 | **Freshness** | Static until someone updates the repo | Dated revisions with explicit "No longer true" callouts |
 | **Context cost** | Local Markdown files loaded into prompt context | Unmetered `find_lessons` search, then ~800 tokens on demand per lesson |
 
-If you already use a static skill pack, run a second pass with Tenured on a draft or audit recommendation to check whether the advice still holds. [Full comparison: Tenured vs. static skills](https://asktenured.com/vs/static-skills).
-
-## Catalog coverage
-
-Tenured spans seven departments. Public courses are readable without signing in; Pro unlocks additional courses and deeper findings.
-
-| Department | Topics covered | Example lesson |
-| --- | --- | --- |
-| **Growth & Marketing** | SEO & AI search (AEO/GEO), content marketing, copywriting, landing pages, paid social, Meta & Google ads, lifecycle email, email design, A/B testing, ASO, creators, digital PR, referrals | [Make a page easier to cite in AI search](https://asktenured.com/catalog/seo/build-citable-page) |
-| **Sales** | Cold outbound, account research, discovery calls, negotiation | [Write a first cold email](https://asktenured.com/catalog/cold-outbound/first-touch-email) |
-| **Product** | Customer research, market research, launches, retention & churn, paywalls, ecommerce conversion | [Interview a churned customer](https://asktenured.com/catalog/customer-research/churn-interview-guide) |
-| **Design** | UX writing, design systems, AI images | [Help users recover from empty results](https://asktenured.com/catalog/ux-writing/no-results-recovery) |
-| **Engineering** | RAG & retrieval, LLM evals, MCP servers, Postgres, hosting, security, stack choices, Android launches | [Measure retrieval quality before tuning RAG](https://asktenured.com/catalog/rag/measure-retrieval-first) |
-| **Video** | AI video, AI video ads, motion graphics | [Plan a short explainer](https://asktenured.com/catalog/motion-graphics/plan-short-explainer) |
-| **Company** | Agencies & consulting, community, career portfolios | [Browse all courses](https://asktenured.com/catalog) |
-
-[Full catalog](https://asktenured.com/catalog) · [What's outdated?](https://asktenured.com/outdated) · [Six worked Claude Code cases](https://asktenured.com/cases) · [Free web tools](https://asktenured.com/tools)
+If you already use static skill packs, run a second pass with Tenured on a draft or recommendation to check whether the advice still holds. [Full comparison: Tenured vs. static skills](https://asktenured.com/vs/static-skills).
 
 ## How the MCP server works
 
