@@ -1,10 +1,10 @@
 # Connect Tenured to your agent
 
-Choose **one** setup method per client. The MCP server delivers lessons. The optional skill describes the catalog and the tools. Installing a skill file alone leaves the server disconnected.
+Choose **one** setup method per client. The MCP server delivers lessons, while the optional skill tells your agent what the catalog covers and when to call it. Installing the skill file alone leaves the server disconnected.
 
 ## Terminal setup
 
-With Node.js 20 or newer, run `npx tenured` to detect supported agents. To limit configuration to a specific client, choose the matching command instead.
+With Node.js 20 or newer, run `npx tenured` to auto-detect supported agents, or target a single client directly:
 
 | Client | Command |
 | --- | --- |
@@ -13,24 +13,24 @@ With Node.js 20 or newer, run `npx tenured` to detect supported agents. To limit
 | Cursor | `npx tenured setup --agent cursor` |
 | VS Code | `npx tenured setup --agent vscode` |
 
-Follow the sign-in prompts. The installer also supports Windsurf, OpenCode, Antigravity and Zed. Run `npx tenured --help` for all options.
+Follow the OAuth sign-in prompts. The installer also supports Windsurf, OpenCode, Antigravity, and Zed; run `npx tenured --help` for all flags.
 
-By default the installer leaves project instructions alone. To add a Tenured instruction block in the current project, use `npx tenured setup --agents-md` or `npx tenured setup --claude-md`. Review the diff before sharing it.
+By default, the installer leaves your project instruction files untouched. To add a Tenured block to the current repo, run `npx tenured setup --agents-md` or `npx tenured setup --claude-md` and review the diff before committing.
 
 ## Claude Code plugin
 
-As an alternative to the one-step install, run these commands inside Claude Code. The first registers this repository as a marketplace. The second installs the plugin.
+If you prefer the two-step marketplace setup (or use an earlier Claude Code version), run these commands inside Claude Code:
 
 ```text
 /plugin marketplace add adamsebti/tenured-plugin
 /plugin install tenured@tenured
 ```
 
-Start a new session. Open `/mcp` to check the connection and authenticate if prompted. For Claude on the web or desktop, select **Claude** in the [connection guide](https://asktenured.com/docs#mcp) and follow the sign-in steps.
+Start a new session and open `/mcp` to confirm the connection and sign in if prompted. For Claude on the web or desktop, choose **Claude** in the [connection guide](https://asktenured.com/docs#mcp).
 
 ## Manual MCP connection
 
-Use `https://asktenured.com/mcp` with Streamable HTTP and OAuth. Keep credentials out of project files. For existing configs, merge only the Tenured entry into the appropriate object.
+Point your client at `https://asktenured.com/mcp` using Streamable HTTP and OAuth. Keep credentials out of version-controlled files, and merge only the `tenured` entry into existing config objects.
 
 ### Cursor · `~/.cursor/mcp.json`
 
@@ -59,7 +59,7 @@ Use `https://asktenured.com/mcp` with Streamable HTTP and OAuth. Keep credential
 
 ### Optional standalone skill
 
-For a client that already has the MCP connection and supports Agent Skills, install the [catalog skill](skills/tenured/SKILL.md) separately.
+If your client already has the Tenured MCP server connected and supports Agent Skills, you can install the [catalog skill](skills/tenured/SKILL.md) on its own:
 
 ```sh
 npx skills add adamsebti/tenured-plugin
@@ -67,9 +67,9 @@ npx skills add adamsebti/tenured-plugin
 
 ## Verify the connection
 
-In a fresh chat, ask your agent to list the SEO lessons using Tenured. Check that it calls `find_lessons` and returns subject IDs and dates. For a first read, try the [comparison page review](workflows/comparison-page.md).
+In a fresh chat, ask your agent to list Tenured's SEO lessons and check that it calls `find_lessons` and returns subject IDs with revision dates. For a full end-to-end test, try the [comparison page review](workflows/comparison-page.md).
 
-For clients with a tool inspector, these are tool arguments. Run the search first and confirm that the subject is available.
+If your client exposes a tool inspector, run `find_lessons` first to confirm the subject ID is live, then fetch the lesson:
 
 **`find_lessons`**
 
@@ -83,17 +83,17 @@ For clients with a tool inspector, these are tool arguments. Run the search firs
 { "subjects": ["seo/get-brand-recommended"], "detail": "full" }
 ```
 
-If no tools appear, check that the server is enabled and signed in. After a CLI install, run `npx tenured doctor`. If the subject is missing, search the current catalog before relying on an old ID.
+If no tools show up, verify the server is enabled and signed in. After a CLI install, run `npx tenured doctor`. If a subject ID isn't found, search the current catalog with `find_lessons` instead of relying on an older slug.
 
-Clients that expose MCP prompts can also use `consult`, `audit` and `lesson`. Resources include `tenured://catalog`, `tenured://lessons/{course}/{lesson}`, its `/full` variant and `skill://tenured/SKILL.md`. See the [server card](https://asktenured.com/.well-known/mcp/server-card.json) and [connection docs](https://asktenured.com/docs).
+Clients that support MCP prompts can also invoke `consult`, `audit`, and `lesson`. Exposed resources include `tenured://catalog`, `tenured://lessons/{course}/{lesson}` (plus `/full`), and `skill://tenured/SKILL.md`. See the [server card](https://asktenured.com/.well-known/mcp/server-card.json) and [full docs](https://asktenured.com/docs).
 
 ## What this repository installs
 
-- [MCP connection](.mcp.json) and [Agent Skill](skills/tenured/SKILL.md)
-- [Claude Code marketplace](.claude-plugin/marketplace.json) and [plugin](.claude-plugin/plugin.json)
-- [Cursor plugin](.cursor-plugin/plugin.json) and [optional rule](.cursor/rules/tenured.mdc)
-- [Gemini CLI extension](gemini-extension.json) and [context](GEMINI.md)
+- [MCP server config](.mcp.json) and [Agent Skill](skills/tenured/SKILL.md)
+- [Claude Code marketplace](.claude-plugin/marketplace.json) and [plugin manifest](.claude-plugin/plugin.json)
+- [Cursor plugin manifest](.cursor-plugin/plugin.json) and [optional Cursor rule](.cursor/rules/tenured.mdc)
+- [Gemini CLI extension](gemini-extension.json) and [context file](GEMINI.md)
 
-The [MCP Registry manifest](server.json) identifies `com.asktenured/mcp`. [Glama verification](glama.json) is separate from client configuration.
+The [MCP Registry manifest](server.json) registers `com.asktenured/mcp`. [Glama verification](glama.json) is separate from client configuration.
 
 [Back to Tenured](README.md)

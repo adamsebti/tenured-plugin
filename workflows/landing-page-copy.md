@@ -1,10 +1,10 @@
 # Review landing page copy against product evidence
 
-Start with a headline your agent drafted. Turn its promise into a question a visitor can answer by looking at the product.
+Take a headline your agent drafted and turn its promise into a question a visitor can verify by looking at the product itself.
 
 ## Three headlines from the same brief
 
-[Plainbooks](https://asktenured.com/example) is a fictional bookkeeping app for freelancers. These are recorded outputs from Claude Fable 5.2 in Claude Code on November 22, 2026. The web search run also asked the agent to search first.
+[Plainbooks](https://asktenured.com/example) is a fictional bookkeeping app for freelancers. These are recorded outputs from Claude Fable 5.2 in Claude Code on November 22, 2026 (the second run also asked Claude to search the web first):
 
 | Run | Headline |
 | --- | --- |
@@ -12,21 +12,20 @@ Start with a headline your agent drafted. Turn its promise into a question a vis
 | [With web search](https://asktenured.com/examples/landing-page/web-search) | Your books, in plain English. |
 | [With Tenured](https://asktenured.com/examples/landing-page/tenured) | Every time you get paid, see how much of it is actually yours. |
 
-The third line suggests a concrete test. Find a payment on the page. Can you tell what goes toward taxes and what is left to spend? If the screen shows only the gross payment, the promise needs work. No conversion rates were measured.
+Whether that third line converts better still depends on live testing, but it immediately gives you a concrete product check: look at a payment screen and ask whether a freelancer can actually see what goes to taxes versus what is safe to spend. If the UI only shows gross revenue, either the copy or the screen needs work.
 
 ## Try it on your page
 
-Bring a headline, its button label and a screenshot or description of the next screen. For a public URL, you can start with the [landing page roaster](https://asktenured.com/tools/landing-page-roaster). It reads public HTML, so check anything rendered by JavaScript yourself.
+Bring your headline, primary CTA label, and a screenshot or short description of the screen visitors land on next. For a live URL, you can also run the [landing page roaster](https://asktenured.com/tools/landing-page-roaster) first. It reads public HTML, so check any client-rendered elements yourself.
 
 ```text
 Review my headline and CTA against the product evidence I provide.
-What decision is the visitor trying to make? Quote one promise and
-show the exact screen or fact that supports it. Flag any gap.
-Suggest one rewrite using only verified facts and one thing to
-check after the click. Don't invent metrics, customers or features.
-If you need a missing screen, ask for it. Leave the files unchanged.
+1. Name the decision the visitor is trying to make.
+2. Quote one promise in the copy and point to the exact screen or fact that backs it up, or flag the gap.
+3. Suggest one rewrite using only verified product facts, plus one thing to verify after the click.
+Don't invent metrics, customers, or features. Ask if a screen is missing, and don't edit files.
 ```
 
-**With the Tenured hero lesson (Pro):** Ask your agent to fetch [landing-pages/hero-above-the-fold](https://asktenured.com/catalog/landing-pages/hero-above-the-fold) by ID and explain which suggestion the lesson changes. Keep the draft and screen in your agent. The public example and the prompt above work without that lesson.
+**Using Tenured Pro?** Ask your agent to fetch [landing-pages/hero-above-the-fold](https://asktenured.com/catalog/landing-pages/hero-above-the-fold) by ID and note what the lesson changes in its review (keep your draft and screenshots in chat). The example and prompt above work without Pro.
 
 [Back to Tenured](../README.md)

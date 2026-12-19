@@ -1,7 +1,7 @@
 {
   "name": "tenured",
   "version": "1.1.1",
-  "description": "Check SEO, marketing and product decisions against dated practitioner lessons and original sources via Tenured MCP.",
+  "description": "Check SEO, AI search, marketing, and product decisions against dated, quote-verified practitioner playbooks via Tenured MCP.",
   "author": {
     "name": "Tenured",
     "url": "https://asktenured.com"
@@ -16,7 +16,11 @@
     "playbooks",
     "seo",
     "ai-search",
+    "aeo",
+    "geo",
     "marketing",
+    "copywriting",
+    "growth",
     "sales",
     "product",
     "engineering",
