@@ -1,7 +1,7 @@
 {
   "name": "tenured",
   "version": "1.1.1",
-  "description": "Search dated practitioner lessons with source links through the Tenured MCP server.",
+  "description": "Check SEO, marketing and product decisions against dated practitioner lessons and original sources via Tenured MCP.",
   "author": {
     "name": "Tenured",
     "url": "https://asktenured.com"
@@ -9,11 +9,13 @@
   "homepage": "https://asktenured.com",
   "repository": "https://github.com/adamsebti/tenured-plugin",
   "license": "MIT",
+  "privacyPolicyUrl": "https://asktenured.com/privacy",
   "keywords": [
     "mcp",
     "skills",
     "playbooks",
-    "best-practices",
+    "seo",
+    "ai-search",
     "marketing",
     "sales",
     "product",
