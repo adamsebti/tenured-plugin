@@ -1,7 +1,7 @@
 {
   "name": "tenured",
-  "version": "1.1.2",
-  "description": "Lets Claude look up what specialists recommend now, before it starts a job. Every lesson has a date and links to its sources.",
+  "version": "1.1.3",
+  "description": "Claude checks what specialists do now before it starts a job. Covers SEO and AI search, Google and Meta ads, cold email, email marketing, product launches, customer interviews, churn, paywalls, UX writing, design systems, AI video, LLM evals, RAG and MCP servers. Every lesson is dated and links to its sources.",
   "author": {
     "name": "Tenured",
     "url": "https://asktenured.com"
