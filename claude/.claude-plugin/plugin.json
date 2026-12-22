@@ -10,6 +10,9 @@
   "repository": "https://github.com/adamsebti/tenured-plugin",
   "license": "MIT",
   "privacyPolicyUrl": "https://asktenured.com/privacy",
+  "termsOfServiceUrl": "https://asktenured.com/terms",
+  "documentationUrl": "https://asktenured.com/docs",
+  "supportUrl": "https://asktenured.com/docs",
   "keywords": [
     "mcp",
     "skills",
