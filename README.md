@@ -103,4 +103,4 @@ Tenured only receives what your client sends in tool arguments, such as queries,
 
 [MIT license](LICENSE) · [Setup & repo files](SETUP.md) · [Skills directory](https://skills.sh/adamsebti/tenured-plugin/tenured)
 
-[![Tenured MCP connector on Glama](https://glama.ai/mcp/connectors/com.asktenured/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.asktenured/mcp)
+[![Tenured MCP connector on Glama](https://glama.ai/mcp/connectors/com.asktenured/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.asktenured/mcp) [![adamsebti/tenured-plugin MCP server on Glama](https://glama.ai/mcp/servers/adamsebti/tenured-plugin/badges/score.svg)](https://glama.ai/mcp/servers/adamsebti/tenured-plugin)
