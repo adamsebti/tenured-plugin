@@ -1,121 +1,106 @@
-# Tenured MCP Server & Agent Skill
+# Tenured · MCP server and agent skill for Claude Code, Codex and Cursor
 
-[![Tenured MCP connector](https://glama.ai/mcp/connectors/com.asktenured/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.asktenured/mcp)
+Tenured is an MCP server and agent skill that gives AI coding agents dated, quote-verified playbooks from working practitioners across marketing, SEO and AI search, design, product, engineering, sales, and more. Every lesson links to the primary study, talk, or essay behind the advice and flags tactics that no longer work.
 
-**Tenured is a free MCP server and API that gives AI agents dated, quote-verified lessons from working specialists before they start a task** — across marketing, SEO/AEO, copywriting, paid ads, sales, product, UI design, video, and engineering.
+[Browse free lessons](https://asktenured.com/catalog) · [Recorded runs](https://asktenured.com/examples) · [Setup docs](https://asktenured.com/docs#mcp) · [Agent skill](skills/tenured/SKILL.md) · [vs. Static skills](https://asktenured.com/vs/static-skills)
 
-The Tenured MCP server (https://asktenured.com/mcp) provides dated practitioner lessons with steps, reasoning, source links and notes on outdated practices.
+## What changes when your agent checks practitioner evidence
 
-- **Website & open catalog:** https://asktenured.com/catalog
-- **6 worked Claude Code cases:** https://asktenured.com/cases
-- **Tenured vs. static skill packs:** https://asktenured.com/vs/static-skills
-- **Live before/after agent runs:** https://asktenured.com/examples
-- **Glama connector:** https://glama.ai/mcp/connectors/com.asktenured/mcp
-- **Official MCP Registry:** `com.asktenured/mcp`
-- **Agent Skill (`skills.sh`):** https://skills.sh/adamsebti/tenured-plugin/tenured
-- **Docs & API:** https://asktenured.com/docs
+Suppose you want ChatGPT to recommend your invoicing software and ask **Claude Code** to outline a comparison page that ranks your product first. Here is what changed across two [recorded runs](https://asktenured.com/examples#job-best-of-page) of the same brief:
 
----
+| Claude Code alone | Claude Code with Tenured |
+| --- | --- |
+| Outlines `#1 [Product]: strengths, pricing, best for` and assumes disclosure plus fair reviews help AI tools cite the page. | Drops the self-ranking for `Best pick by use case`, cites Lily Ray's finding on Google AI Overviews dropping self-ranked lists, and recommends pitching third-party roundups. |
 
-## Quick Install
+Excerpts from Claude Opus 5.5 on December 2, 2026 ([full prompt, both replies, and evidence limits](workflows/comparison-page.md)). In [Lily Ray's analysis](https://lilyraynyc.substack.com/p/why-calling-yourself-the-best-could), a Google AI Overview cited Pylon's comparison article under its recommendation for Help Scout while leaving Pylon off the shortlist. That finding covers Google AI Overviews, not how ChatGPT ranks pages.
 
-### All Local Coding Agents in One Step (Recommended)
+## Quick start
 
-Detects Claude Code, Codex, Cursor, VS Code, Windsurf, OpenCode, Antigravity, and Zed; signs in via OAuth 2.1 (Google or email); and installs both the MCP server and `SKILL.md`:
+Choose one installation method per client.
 
-```bash
+**Claude Code (v2.1.275+):** Run this inside Claude Code, then use `/mcp` to sign in if prompted.
+
+```text
+/plugin install tenured --marketplace adamsebti/tenured-plugin
+```
+
+**Codex, Cursor, VS Code, Windsurf, OpenCode, Antigravity & Zed:** With Node.js 20+, run the [installer](https://asktenured.com/docs#mcp). It detects supported agents, handles OAuth sign-in, and configures both the MCP server and `SKILL.md`.
+
+```sh
 npx tenured
 ```
 
-Optional repo-level instruction block (`AGENTS.md` / `CLAUDE.md`):
+For Claude on the web or desktop, earlier Claude Code versions, or manual JSON configs, see [SETUP.md](SETUP.md). If tools are missing after a CLI install, run `npx tenured doctor`.
 
-```bash
-npx tenured setup --agents-md
-npx tenured setup --claude-md
+### Try a first task
+
+Open a new chat and run this prompt (no draft or analytics account needed):
+
+```text
+Use Tenured to fetch seo/get-brand-recommended in full.
+I'm writing a comparison of invoicing tools for freelancers.
+Should I list our product first so ChatGPT recommends us?
+Suggest a better section heading, cite one original source with the lesson date,
+and note which AI engine the study actually measured versus what's still unproven.
 ```
 
-### Claude.ai / Claude Desktop / Claude Code (1-Click Remote OAuth)
+Check the reply against the [public lesson](https://asktenured.com/catalog/seo/get-brand-recommended). If it cites Lily Ray's study, it should separate Google AI Overviews from ChatGPT.
 
-Connect directly at:
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Tenured&connectorUrl=https%3A%2F%2Fasktenured.com%2Fmcp
+## Catalog coverage
 
-Or install via the Claude Code plugin marketplace:
+Ordered by what agents fetch most, Tenured covers marketing, design, product, engineering, sales, video, and more. Public courses are readable without signing in; Pro unlocks additional courses and deeper findings.
 
-```bash
-/plugin marketplace add adamsebti/tenured-plugin
-/plugin install tenured@tenured
-```
-
-### Cursor (`~/.cursor/mcp.json`)
-
-```json
-{
-  "mcpServers": {
-    "tenured": {
-      "url": "https://asktenured.com/mcp"
-    }
-  }
-}
-```
-
-### VS Code (`.vscode/mcp.json`)
-
-```json
-{
-  "servers": {
-    "tenured": {
-      "type": "http",
-      "url": "https://asktenured.com/mcp"
-    }
-  }
-}
-```
-
-### Universal Agent Skill (`npx skills`)
-
-```bash
-npx skills add adamsebti/tenured-plugin
-```
-
----
-
-## MCP Tools, Prompts & Resources
-
-Remote endpoint: **`https://asktenured.com/mcp`** (Streamable HTTP, OAuth 2.1 PKCE + optional Bearer API key).
-
-| Tool | Purpose | Annotations |
+| Department | Most-used topics | Example public lesson |
 | --- | --- | --- |
-| `find_lessons` | Search or browse all 44 courses and 300+ dated lessons by `courses`, `query`, or `department` (lightweight, uncounted) | `readOnlyHint: true`, `idempotentHint: true` |
-| `get_lessons` | Fetch 1–5 matching playbooks in one call (`detail: "brief"` ~800 tokens or `detail: "full"` with verbatim quotes & source links) | `readOnlyHint: true`, `idempotentHint: true` |
-| `request_subject` | Suggest a topic not yet covered in the catalog | `destructiveHint: false` |
+| **Growth & Marketing** | Landing pages, SEO & AI search (AEO/GEO), positioning, copywriting, content marketing, social media, lifecycle email, paid ads, and more | [Make a page easier to cite in AI search](https://asktenured.com/catalog/seo/build-citable-page) |
+| **Design** | Interface design, brand & web design, dashboards, UX writing, design systems, and more | [Help users recover from empty results](https://asktenured.com/catalog/ux-writing/no-results-recovery) |
+| **Product** | Launches, onboarding, market & customer research, retention & churn, paywalls, and more | [Interview a churned customer](https://asktenured.com/catalog/customer-research/churn-interview-guide) |
+| **Engineering** | Agent design, coding agents, LLM evals, RAG & retrieval, Postgres, MCP servers, stack choices, and more | [Measure retrieval quality before tuning RAG](https://asktenured.com/catalog/rag/measure-retrieval-first) |
+| **Sales** | Cold outbound, pricing & packaging, account research, discovery calls, and more | [Write a first cold email](https://asktenured.com/catalog/cold-outbound/first-touch-email) |
+| **Video & more** | Motion graphics, AI video ads, AI video, agencies & consulting, community, and more | [Plan a short explainer](https://asktenured.com/catalog/motion-graphics/plan-short-explainer) |
 
-Also exposes native MCP prompts (`/consult`, `/audit`, `/lesson`), resources (`tenured://catalog`, `tenured://lessons/{course}/{lesson}[/full]`, `skill://tenured/SKILL.md`), and Skills-over-MCP (`io.modelcontextprotocol/skills`).
+[Full catalog](https://asktenured.com/catalog) · [What's outdated?](https://asktenured.com/outdated) · [Six worked Claude Code cases](https://asktenured.com/cases) · [Free web tools](https://asktenured.com/tools)
 
----
+## Example workflows
 
-## Subjects Covered (44 Courses Across 6 Departments)
+Three starter guides from the most requested growth and search workflows. Each includes a copyable prompt, a real example, and a check for the output.
 
-- **Growth (15):** Positioning and messaging, Copywriting, Search and AI answers, Content marketing, Social media, Paid social creative, Meta ads buying, Google Ads, Landing pages, Lifecycle email, Email design and deliverability, A/B testing, App store optimisation, Creator marketing, Original data and digital PR
-- **Engineering (10):** Web scraping, Retrieval and RAG, LLM evals, Agent design, Working with coding agents, Postgres performance, API design, Hosting and deployment, Choosing a stack, Shipping on Google Play
-- **Product (7):** Customer research, Market and competitor research, Onboarding and activation, Launches, Retention and churn, Paywalls and trials, Product analytics
-- **Sales (5):** Cold outbound, Account research and qualification, Discovery calls and demos, Pricing and packaging, Negotiation
-- **Design (4):** Interface design, Dashboards and charts, Mobile app design, Brand and web design
-- **Video (3):** AI video, AI video ads, Motion graphics
+| Workflow | Bring | What you get |
+| --- | --- | --- |
+| [Review a comparison page before publishing](workflows/comparison-page.md) | A draft outline or the sample brief | Supported structural edits, primary sources, and ranking claims to verify |
+| [Audit AI citations and recommendations](workflows/ai-search-visibility.md) | Saved answers from ChatGPT, Google AI Mode, or another engine | A table separating mentions, domain citations, and actual product recommendations |
+| [Review landing page copy](workflows/landing-page-copy.md) | A headline, CTA, and product screen or notes | A rewrite tied to real product proof, with unsupported claims flagged |
 
----
+## Pairing Tenured with static skill packs
 
-## Privacy & Funding
+Static `SKILL.md` repos (such as [Marketing Skills](https://github.com/coreyhaines31/marketingskills) or [Claude SEO](https://github.com/AgriciDaniel/claude-seo)) work well for offline templates, technical audit checklists, and team SOPs. Tenured keeps your agent's judgment current as platforms, search engines, and practitioner consensus shift.
 
-Tenured is **free**. It is funded by our weekly practitioner brief newsletter (1-click unsubscribe anytime). Tenured never sees your codebase, workspace files, or full chat transcripts — only the short topic query or subject IDs your agent sends to `find_lessons` / `get_lessons`. Full policy: https://asktenured.com/privacy.
+| | Static `SKILL.md` packs | Tenured MCP |
+| --- | --- | --- |
+| **Best for** | Offline checklists, templates, site audits, and internal SOPs | Fact-checking decisions against current practitioner evidence |
+| **Evidence** | Maintainer notes or community PRs | Verbatim quotes and links to primary talks, studies, and essays |
+| **Freshness** | Static until someone updates the repo | Dated revisions with explicit "No longer true" callouts |
+| **Context cost** | Local Markdown files loaded into prompt context | Unmetered `find_lessons` search, then ~800 tokens on demand per lesson |
 
-## What's Included in This Repo
+If you already use static skill packs, run a second pass with Tenured on a draft or recommendation to check whether the advice still holds. [Full comparison: Tenured vs. static skills](https://asktenured.com/vs/static-skills).
 
-- **`.mcp.json`** — Remote Streamable HTTP MCP server configuration
-- **`server.json`** — Official MCP Registry manifest (`com.asktenured/mcp`)
-- **`glama.json`** — Glama maintainer verification manifest
-- **`skills/tenured/SKILL.md`** — Agent Skill for practitioner research
-- **`.cursor/rules/tenured.mdc`** — Optional Cursor rule paired with the MCP server
-- **`.claude-plugin/` & `.cursor-plugin/`** — Claude Code & Cursor plugin manifests
-- **`gemini-extension.json` + `GEMINI.md`** — Gemini CLI / Antigravity extension manifest
+## How the MCP server works
 
-MIT License.
+The remote server at `https://asktenured.com/mcp` (Streamable HTTP with OAuth 2.1, listed in the official MCP Registry as `com.asktenured/mcp`) serves lessons on demand. The optional [agent skill](skills/tenured/SKILL.md) tells your agent when to call it.
+
+| Tool | What it does |
+| --- | --- |
+| `find_lessons` | Search by topic, course, or department. Searches do not count against lesson limits. |
+| `get_lessons` | Fetch 1–5 lessons at once (`brief` for playbook steps, `full` for verbatim quotes and source links). |
+| `account_status` | Check the connected account's plan and connection reference. |
+| `request_subject` | Suggest a topic not yet covered in the catalog. |
+
+### Access and privacy
+
+Public lessons are open to read on the web without an account. Connecting an agent requires a free Tenured account ([free limits and Pro details](https://asktenured.com/docs)); Pro adds more courses and deeper practitioner findings. The three workflow guides above work with public lessons or examples.
+
+Tenured only receives what your client sends in tool arguments, such as queries, lesson IDs, or any excerpt the agent includes. Connecting the server gives Tenured no direct access to your files or chat history. Keep secrets and confidential material out of tool arguments. [Privacy policy](https://asktenured.com/privacy)
+
+[MIT license](LICENSE) · [Setup & repo files](SETUP.md) · [Skills directory](https://skills.sh/adamsebti/tenured-plugin/tenured)
+
+[![Tenured MCP connector on Glama](https://glama.ai/mcp/connectors/com.asktenured/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.asktenured/mcp)
