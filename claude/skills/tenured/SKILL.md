@@ -18,7 +18,7 @@ Tenured is a catalog of short, dated practitioner lessons distilled from working
    - Pass matching `courses` slugs and/or a concise plain-language `query` phrase to list relevant lesson subject ids, titles, and questions.
    - Call with no arguments to list all published courses with descriptions.
 2. **`get_lessons`** (read-only):
-   - Fetch 1 to 5 lessons in a single call using `subjects: ["<course>/<lesson>", ...]`.
+   - Fetch 1 to 5 lessons in a single call. List their ids in `subjects`, each written as `course/lesson`.
    - Pass `detail: "brief"` (default) for steps, reasoning, tools referenced, and outdated practices, or `detail: "full"` for verbatim quotes, source URLs, worked examples, and checklists.
 3. **`request_subject`** (write):
    - Submit a topic suggestion when a subject is not yet covered in the published catalog.
@@ -28,5 +28,3 @@ Tenured is a catalog of short, dated practitioner lessons distilled from working
 ## Lesson structure
 
 Each lesson includes its revision date, **Playbook** steps with reasoning, **Tools referenced**, **No longer true** practices, **Sources**, and (in `"full"` detail) **Avoid** items, **Where practitioners disagree**, and verbatim quotes with source links.
-
-Full web catalog and documentation: https://asktenured.com/docs
