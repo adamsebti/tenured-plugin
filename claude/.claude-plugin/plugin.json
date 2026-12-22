@@ -1,7 +1,7 @@
 {
   "name": "tenured",
-  "version": "1.1.1",
-  "description": "Lets your AI agent look up what specialists recommend now, before it starts a job. Every lesson has a date and links to its sources.",
+  "version": "1.1.2",
+  "description": "Lets Claude look up what specialists recommend now, before it starts a job. Every lesson has a date and links to its sources.",
   "author": {
     "name": "Tenured",
     "url": "https://asktenured.com"
@@ -30,7 +30,5 @@
     "engineering",
     "sales",
     "video"
-  ],
-  "mcpServers": "./.mcp.json",
-  "skills": "./skills/"
+  ]
 }

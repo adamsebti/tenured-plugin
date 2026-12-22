@@ -1,13 +1,12 @@
 # Tenured
 
-Your AI agent was trained on old advice. Tenured lets it look up what specialists recommend now, before it starts a job.
+Tenured lets Claude look up what specialists recommend now, before it starts a job.
 
 Every lesson says what to do, why it works and which old advice to ignore. It names who said it, links to the source and shows when it was last updated. Topics include marketing, SEO, ads, sales, product, design, video and engineering.
 
 ## Set up
 
-1. Install the plugin: `/plugin install tenured --marketplace adamsebti/tenured-plugin`
-2. Sign in with Google, GitHub or your email when Claude first connects. The free plan is enough.
+Add the plugin, then sign in with Google, GitHub or your email when Claude first connects. The free plan is enough.
 
 ## Try it
 
@@ -33,12 +32,12 @@ Claude sends its search text and the names of the lessons it opens to asktenured
 
 ## If something goes wrong
 
-- **Claude can't see the tools:** run `/mcp` in Claude Code, choose tenured and sign in again.
+- **Claude can't see the tools:** open Tenured in your connectors and sign in again.
 - **You've hit a limit:** the free plan opens 20 lessons an hour and 40 a day. Searching doesn't count.
 - **Anything else, including security reports:** email adam@asktenured.com.
 
 ## Price
 
-The public lessons are free. Pro is $9.99 a month and adds more.
+The public lessons are free. [Pro](https://asktenured.com/pro) is a paid plan that adds more.
 
 [Website](https://asktenured.com) · [Setup guide](https://asktenured.com/docs) · [Examples](https://asktenured.com/examples) · [Privacy](https://asktenured.com/privacy)
