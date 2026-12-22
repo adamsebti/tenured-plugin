@@ -1,0 +1,33 @@
+{
+  "name": "tenured",
+  "version": "1.1.1",
+  "description": "Lets your AI agent look up what specialists recommend now, before it starts a job. Every lesson has a date and links to its sources.",
+  "author": {
+    "name": "Tenured",
+    "url": "https://asktenured.com"
+  },
+  "homepage": "https://asktenured.com",
+  "repository": "https://github.com/adamsebti/tenured-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://asktenured.com/privacy",
+  "keywords": [
+    "mcp",
+    "skills",
+    "playbooks",
+    "marketing",
+    "seo",
+    "ai-search",
+    "aeo",
+    "geo",
+    "landing-pages",
+    "copywriting",
+    "growth",
+    "design",
+    "product",
+    "engineering",
+    "sales",
+    "video"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}
