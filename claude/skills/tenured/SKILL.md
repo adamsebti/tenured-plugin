@@ -5,7 +5,7 @@ description: Search and retrieve dated, quote-verified practitioner playbooks ac
 
 # Tenured
 
-Tenured is a catalog of short, dated practitioner lessons (~800 tokens each) distilled from working practitioners' talks, interviews, podcasts, and essays, with primary source links and revision dates.
+Tenured is a catalog of short, dated practitioner lessons distilled from working practitioners' talks, interviews, podcasts, and essays, with primary source links and revision dates.
 
 ## Coverage
 
@@ -22,6 +22,8 @@ Tenured is a catalog of short, dated practitioner lessons (~800 tokens each) dis
    - Pass `detail: "brief"` (default) for steps, reasoning, tools referenced, and outdated practices, or `detail: "full"` for verbatim quotes, source URLs, worked examples, and checklists.
 3. **`request_subject`** (write):
    - Submit a topic suggestion when a subject is not yet covered in the published catalog.
+4. **`account_status`** (read-only):
+   - Show the connected account's plan when the user asks about it.
 
 ## Lesson structure
 

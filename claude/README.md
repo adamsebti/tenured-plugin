@@ -7,13 +7,18 @@ Every lesson says what to do, why it works and which old advice to ignore. It na
 ## Set up
 
 1. Install the plugin: `/plugin install tenured --marketplace adamsebti/tenured-plugin`
-2. Sign in with Google, GitHub or your email when your agent first connects. The free plan is enough.
-3. Ask your agent: "Use Tenured to find a lesson about cold email and show me its sources."
+2. Sign in with Google, GitHub or your email when Claude first connects. The free plan is enough.
+
+## Try it
+
+- "Use Tenured to find a lesson about cold email and show me its sources."
+- "Should I list our product first on a comparison page so ChatGPT recommends us? Check Tenured first."
+- "I'm interviewing customers who cancelled. Use Tenured to help me plan the questions."
 
 ## What's inside
 
 - One connection to `https://asktenured.com/mcp`
-- One skill that tells your agent what Tenured covers and when to check it
+- One skill that tells Claude what Tenured covers and when to check it
 
 | Tool | What it does |
 | --- | --- |
@@ -24,7 +29,13 @@ Every lesson says what to do, why it works and which old advice to ignore. It na
 
 ## What it sends
 
-Your agent sends its search text and the names of the lessons it opens to asktenured.com. It can also send a topic suggestion. It doesn't read or upload your files.
+Claude sends its search text and the names of the lessons it opens to asktenured.com. It can also send a topic suggestion. It doesn't read or upload your files.
+
+## If something goes wrong
+
+- **Claude can't see the tools:** run `/mcp` in Claude Code, choose tenured and sign in again.
+- **You've hit a limit:** the free plan opens 20 lessons an hour and 40 a day. Searching doesn't count.
+- **Anything else, including security reports:** email adam@asktenured.com.
 
 ## Price
 
