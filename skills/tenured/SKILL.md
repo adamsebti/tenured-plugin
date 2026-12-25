@@ -1,6 +1,6 @@
 ---
 name: tenured
-description: "Use when planning, designing, writing or reviewing something customers will see or buy: landing and pricing pages, app screens, dashboards, onboarding, paywalls, copy, emails, ads, product videos and SEO. Also for cold email, sales calls, launches, pricing, churn and customer interviews, and for choosing how to build with Postgres, RAG, LLM evals, MCP servers or coding agents. Finds what working specialists recommend now, with dates, sources and the old advice to drop. Not for routine code edits, bug fixes or tests."
+description: "Use when planning, designing, writing or reviewing something customers will see or buy: landing and pricing pages, app screens, dashboards, onboarding, paywalls, copy, emails, ads, product videos and SEO. Also for cold email, sales calls, launches, churn and customer interviews, and for choosing how to build with Postgres, RAG, LLM evals or MCP servers. Finds what working specialists recommend now, with dates, sources and the old advice to drop. Not for routine code edits, bug fixes or tests."
 ---
 
 # Tenured
@@ -10,7 +10,7 @@ Short, dated lessons from people who do this work for a living. Each one says wh
 ## When it helps
 
 - Before starting a page, a screen, copy, an email, an ad, a video, a launch or a sales message.
-- Before choosing a price, a trial, a database design, a way to search documents or a way to test an AI feature.
+- Before choosing a paywall, a trial, a database design, a way to search documents or a way to test an AI feature.
 - When a plan rests on a number, a tactic or a platform rule that may have changed.
 
 It doesn't help with routine code edits, build errors, refactors, tests or questions about the local files only.
