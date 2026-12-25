@@ -2,7 +2,7 @@
 
 Tenured is an MCP server and agent skill that gives AI coding agents dated, quote-verified playbooks from working practitioners across marketing, SEO and AI search, design, product, engineering, sales, and more. Every lesson links to the primary study, talk, or essay behind the advice and flags tactics that no longer work.
 
-[Browse free lessons](https://asktenured.com/catalog) · [Recorded runs](https://asktenured.com/examples) · [Setup docs](https://asktenured.com/docs#mcp) · [Agent skill](skills/tenured/SKILL.md) · [vs. Static skills](https://asktenured.com/vs/static-skills)
+[Browse free lessons](https://asktenured.com/catalog) · [Recorded runs](https://asktenured.com/examples) · [Setup docs](https://asktenured.com/docs#mcp) · [Agent skill](skills/tenured/SKILL.md) · [Free skill, no account](#free-skill-check-a-plan-for-outdated-advice) · [vs. Static skills](https://asktenured.com/vs/static-skills)
 
 ## What changes when your agent checks practitioner evidence
 
@@ -13,6 +13,16 @@ Suppose you want ChatGPT to recommend your invoicing software and ask **Claude C
 | Outlines `#1 [Product]: strengths, pricing, best for` and assumes disclosure plus fair reviews help AI tools cite the page. | Drops the self-ranking for `Best pick by use case`, cites Lily Ray's finding on Google AI Overviews dropping self-ranked lists, and recommends pitching third-party roundups. |
 
 Excerpts from Claude Opus 5.5 on December 2, 2026 ([full prompt, both replies, and evidence limits](workflows/comparison-page.md)). In [Lily Ray's analysis](https://lilyraynyc.substack.com/p/why-calling-yourself-the-best-could), a Google AI Overview cited Pylon's comparison article under its recommendation for Help Scout while leaving Pylon off the shortlist. That finding covers Google AI Overviews, not how ChatGPT ranks pages.
+
+## Free skill: check a plan for outdated advice
+
+[`outdated-advice-check`](skills/outdated-advice-check/SKILL.md) takes the three to seven claims a plan depends on, looks each one up and says which still hold, with a link and a date for each. It works with web search alone. It's one text file and needs no account.
+
+```sh
+npx skills add adamsebti/tenured-plugin --skill outdated-advice-check
+```
+
+Then open a new session and say `use outdated-advice-check on plan.md`.
 
 ## Quick start
 
