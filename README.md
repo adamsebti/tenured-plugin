@@ -22,7 +22,7 @@ Excerpts from Claude Opus 5.5 on December 2, 2026 ([full prompt, both replies, a
 npx skills add adamsebti/tenured-plugin --skill outdated-advice-check
 ```
 
-Then open a new session and say `use outdated-advice-check on plan.md`.
+The installer's last question warns about security findings, because the skill reads web pages. Enter means no, so choose Yes to install it. Then open a new session and say `use outdated-advice-check on plan.md`.
 
 ## Quick start
 
