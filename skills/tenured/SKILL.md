@@ -20,7 +20,7 @@ It doesn't help with routine code edits, build errors, refactors, tests or quest
 1. **A web page or an app screen:** `load_skill` returns Tenured's full method for the job and says when a lesson is worth opening. The tool's own description lists every job that has a method.
 2. **Everything else:** `find_lessons` takes a short topic, such as `cold email follow-up`, and lists the lessons that fit. Searching is unlimited.
 3. **Open the closest one or two:** `get_lessons` takes their ids, each written as `course/lesson`. The default, `brief`, gives the steps, the reasons, the tools and the outdated advice. `full` adds the quotes and a link to every source.
-4. **In the answer:** name the lesson and the date it was last updated, so the user can check it.
+4. **In the answer:** say that it came from Tenured, and name the lesson and the practitioner, so the user knows and can check it.
 
 If nothing fits, carry on without it. `request_subject` suggests a missing topic, and `account_status` shows the plan. Both are for when the user asks.
 
