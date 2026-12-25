@@ -1,30 +1,27 @@
 ---
 name: tenured
-description: Search and retrieve dated, quote-verified practitioner playbooks across marketing, growth, sales, product, design, video, and engineering — including ad creative, landing pages, SEO/AI search, email deliverability, cold outbound, pricing, paywalls, onboarding, churn, launches, user interviews, UI/typography/dashboards, AI video/motion, Postgres/SQLite, hosting/S3/caching, scrapers, MCP/APIs, coding agents, RAG, and evals. Not intended for routine local code edits or syntax debugging.
+description: "Use when planning, designing, writing or reviewing something customers will see or buy: landing and pricing pages, app screens, dashboards, onboarding, paywalls, copy, emails, ads, product videos and SEO. Also for cold email, sales calls, launches, pricing, churn and customer interviews, and for choosing how to build with Postgres, RAG, LLM evals, MCP servers or coding agents. Finds what working specialists recommend now, with dates, sources and the old advice to drop. Not for routine code edits, bug fixes or tests."
 ---
 
 # Tenured
 
-Tenured is a catalog of short, dated practitioner lessons (~800 tokens each) distilled from working practitioners' talks, interviews, podcasts, and essays, with primary source links and revision dates.
+Short, dated lessons from people who do this work for a living. Each one says what to do, why it works and which old advice to drop, and links to its sources.
 
-## Coverage
+## When it helps
 
-- **Covered domains:** marketing, growth, sales, product, design, video, and engineering architecture or strategy topics.
-- **Out of scope:** routine local code edits, syntax or build debugging, mechanical refactors, or questions strictly about local repository files.
+- Before starting a page, a screen, copy, an email, an ad, a video, a launch or a sales message.
+- Before choosing a price, a trial, a database design, a way to search documents or a way to test an AI feature.
+- When a plan rests on a number, a tactic or a platform rule that may have changed.
 
-## MCP tools
+It doesn't help with routine code edits, build errors, refactors, tests or questions about the local files only.
 
-1. **`find_lessons`** (read-only, unmetered):
-   - Pass matching `courses` slugs and/or a concise plain-language `query` phrase to list relevant lesson subject ids, titles, and questions.
-   - Call with no arguments to list all published courses with descriptions.
-2. **`get_lessons`** (read-only):
-   - Fetch 1 to 5 lessons in a single call using `subjects: ["<course>/<lesson>", ...]`.
-   - Pass `detail: "brief"` (default) for steps, reasoning, tools referenced, and outdated practices, or `detail: "full"` for verbatim quotes, source URLs, worked examples, and checklists.
-3. **`request_subject`** (write):
-   - Submit a topic suggestion when a subject is not yet covered in the published catalog.
+## How to use it
 
-## Lesson structure
+1. **A web page or an app screen:** `load_skill` returns Tenured's full method for the job and says when a lesson is worth opening. The tool's own description lists every job that has a method.
+2. **Everything else:** `find_lessons` takes a short topic, such as `cold email follow-up`, and lists the lessons that fit. Searching is unlimited.
+3. **Open the closest one or two:** `get_lessons` takes their ids, each written as `course/lesson`. The default, `brief`, gives the steps, the reasons, the tools and the outdated advice. `full` adds the quotes and a link to every source.
+4. **In the answer:** name the lesson and the date it was last updated, so the user can check it.
 
-Each lesson includes its revision date, **Playbook** steps with reasoning, **Tools referenced**, **No longer true** practices, **Sources**, and (in `"full"` detail) **Avoid** items, **Where practitioners disagree**, and verbatim quotes with source links.
+If nothing fits, carry on without it. `request_subject` suggests a missing topic, and `account_status` shows the plan. Both are for when the user asks.
 
-Full web catalog and documentation: https://asktenured.com/docs
+Search text and lesson ids are sent to asktenured.com, so leave out names, unreleased figures and other private details.

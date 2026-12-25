@@ -62,7 +62,7 @@ Point your client at `https://asktenured.com/mcp` using Streamable HTTP and OAut
 If your client already has the Tenured MCP server connected and supports Agent Skills, you can install the [catalog skill](skills/tenured/SKILL.md) on its own:
 
 ```sh
-npx skills add adamsebti/tenured-plugin
+npx skills add adamsebti/tenured-plugin --skill tenured
 ```
 
 ## Verify the connection
@@ -90,6 +90,7 @@ Clients that support MCP prompts can also invoke `consult`, `audit`, and `lesson
 ## What this repository installs
 
 - [MCP server config](.mcp.json) and [Agent Skill](skills/tenured/SKILL.md)
+- [Free skill that checks a plan for outdated advice](skills/outdated-advice-check/SKILL.md), which works without the connection
 - [Claude Code marketplace](.claude-plugin/marketplace.json) and [plugin manifest](.claude-plugin/plugin.json)
 - [Cursor plugin manifest](.cursor-plugin/plugin.json) and [optional Cursor rule](.cursor/rules/tenured.mdc)
 - [Gemini CLI extension](gemini-extension.json) and [context file](GEMINI.md)

@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official Tenured plugin marketplace for Claude Code.",
-    "version": "1.1.1"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "tenured",
       "source": "./",
       "description": "Dated, quote-verified playbooks from working specialists across marketing, SEO, design, product, engineering, sales, and more via Tenured MCP.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "category": "productivity",
       "homepage": "https://asktenured.com"
     }
