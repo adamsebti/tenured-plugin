@@ -90,7 +90,7 @@ Clients that support MCP prompts can also invoke `consult`, `audit`, and `lesson
 ## What this repository installs
 
 - [MCP server config](.mcp.json) and [Agent Skill](skills/tenured/SKILL.md)
-- [Free skill that checks a plan for outdated advice](skills/outdated-advice-check/SKILL.md), which works without the connection
+- Three free skills that work without the connection: [design](skills/tenured-design/SKILL.md), [SEO and AI search](skills/tenured-seo-aeo/SKILL.md) and [a check for outdated advice](skills/outdated-advice-check/SKILL.md)
 - [Claude Code marketplace](.claude-plugin/marketplace.json) and [plugin manifest](.claude-plugin/plugin.json)
 - [Cursor plugin manifest](.cursor-plugin/plugin.json) and [optional Cursor rule](.cursor/rules/tenured.mdc)
 - [Gemini CLI extension](gemini-extension.json) and [context file](GEMINI.md)

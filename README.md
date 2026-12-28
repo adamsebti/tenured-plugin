@@ -2,7 +2,7 @@
 
 Tenured is an MCP server and agent skill that gives AI coding agents dated, quote-verified playbooks from working practitioners across marketing, SEO and AI search, design, product, engineering, sales, and more. Every lesson links to the primary study, talk, or essay behind the advice and flags tactics that no longer work.
 
-[Browse free lessons](https://asktenured.com/catalog) · [Recorded runs](https://asktenured.com/examples) · [Setup docs](https://asktenured.com/docs#mcp) · [Agent skill](skills/tenured/SKILL.md) · [Free skill, no account](#free-skill-check-a-plan-for-outdated-advice) · [vs. Static skills](https://asktenured.com/vs/static-skills)
+[Browse free lessons](https://asktenured.com/catalog) · [Recorded runs](https://asktenured.com/examples) · [Setup docs](https://asktenured.com/docs#mcp) · [Agent skill](skills/tenured/SKILL.md) · [Free skills, no account](#free-skills-no-account) · [vs. Static skills](https://asktenured.com/vs/static-skills)
 
 ## What changes when your agent checks practitioner evidence
 
@@ -14,15 +14,27 @@ Suppose you want ChatGPT to recommend your invoicing software and ask **Claude C
 
 Excerpts from Claude Opus 5.5 on December 2, 2026 ([full prompt, both replies, and evidence limits](workflows/comparison-page.md)). In [Lily Ray's analysis](https://lilyraynyc.substack.com/p/why-calling-yourself-the-best-could), a Google AI Overview cited Pylon's comparison article under its recommendation for Help Scout while leaving Pylon off the shortlist. That finding covers Google AI Overviews, not how ChatGPT ranks pages.
 
-## Free skill: check a plan for outdated advice
+## Free skills, no account
 
-[`outdated-advice-check`](skills/outdated-advice-check/SKILL.md) takes the three to seven claims a plan depends on, looks each one up and says which still hold, with a link and a date for each. It works with web search alone. It's one text file and needs no account.
+Three skills in this repository work on their own. Install any of them without connecting Tenured.
+
+| Skill | What it does |
+| --- | --- |
+| [`tenured-design`](skills/tenured-design/SKILL.md) | Designs web pages and app screens. It asks for sites you love, measures them, shows you three first screens to pick from, then checks pictures of the finished page. |
+| [`tenured-seo-aeo`](skills/tenured-seo-aeo/SKILL.md) | Works on getting a site found in Google and named by ChatGPT and other assistants. It crawls the site, finds what holds it back, makes the fix and keeps a record, so a month later you can see whether it worked. |
+| [`outdated-advice-check`](skills/outdated-advice-check/SKILL.md) | Takes the three to seven claims a plan depends on, looks each one up and says which still hold, with a link and a date for each. |
 
 ```sh
+npx skills add adamsebti/tenured-plugin --skill tenured-design
+npx skills add adamsebti/tenured-plugin --skill tenured-seo-aeo
 npx skills add adamsebti/tenured-plugin --skill outdated-advice-check
 ```
 
-The installer's last question warns about security findings, because the skill reads web pages. Enter means no, so choose Yes to install it. Then open a new session and say `use outdated-advice-check on plan.md`.
+Then open a new session and ask for the job in plain words, such as `design a landing page for my bakery`, `why doesn't my site show up in Google?` or `use outdated-advice-check on plan.md`.
+
+The design and SEO skills run small Node scripts. The design skill's scripts are in its folder and need Chrome, Edge, Brave or Chromium. The SEO skill runs the same scripts you see in its folder from the [`tenured`](https://www.npmjs.com/package/tenured) npm package. What they keep, such as your taste and the record of a site, stays in text files on your computer.
+
+The installer may end with a warning about security findings, because these skills read web pages and two of them run scripts. Enter means no, so choose Yes to install.
 
 ## Quick start
 
